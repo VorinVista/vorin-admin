@@ -18,8 +18,11 @@ def configure_slug_field(
     *,
     slug_field: str = "slug",
     source_field: str,
-    label: str = "URL handle",
-    help_text: str = "Auto-created from the title above. You can tweak it if needed.",
+    label: str = "Web address",
+    help_text: str = (
+        "Created automatically from the title above. It is the short name used at the "
+        "end of a link, such as \"our-services\". You usually do not need to change it."
+    ),
 ) -> None:
     fields = form.fields if hasattr(form, "fields") else form.base_fields
     slug = fields.get(slug_field)
@@ -33,7 +36,7 @@ def configure_slug_field(
     slug.required = False
     slug.widget = forms.TextInput(attrs=getattr(slug.widget, "attrs", {}))
     merge_widget_classes(slug.widget, "vTextField", "vorin-admin-slug-input")
-    slug.widget.attrs["placeholder"] = "Auto-created from the title above"
+    slug.widget.attrs["placeholder"] = "Created automatically from the title"
     slug.widget.attrs["data-vorin-slug-source"] = source_field
 
     if source:

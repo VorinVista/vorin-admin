@@ -1,10 +1,12 @@
 from pathlib import Path
 
+from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
 from django.template.loader import get_template
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 
+from vorin_admin.admin_utils import configure_slug_field
 from vorin_admin.apps import _configured_callback
 from vorin_admin.config import get_panel_settings
 from vorin_admin.dashboard import dashboard_callback
@@ -14,6 +16,26 @@ from vorin_admin.navigation import _build_module_items, build_sidebar_navigation
 def project_dashboard_callback(request, context):
     context["project_dashboard"] = True
     return context
+
+
+class HumanFriendlyAddressFieldTests(SimpleTestCase):
+    class ExampleForm(forms.Form):
+        title = forms.CharField()
+        slug = forms.SlugField()
+
+    def test_slug_helper_uses_plain_language_for_editors(self):
+        form = self.ExampleForm()
+
+        configure_slug_field(form, source_field="title")
+
+        self.assertEqual(form.fields["slug"].label, "Web address")
+        self.assertNotIn("slug", form.fields["slug"].help_text.lower())
+        self.assertNotIn("handle", form.fields["slug"].help_text.lower())
+        self.assertIn("our-services", form.fields["slug"].help_text)
+        self.assertEqual(
+            form.fields["slug"].widget.attrs["placeholder"],
+            "Created automatically from the title",
+        )
 
 
 class AdminLayoutStyleTests(TestCase):
