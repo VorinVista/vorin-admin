@@ -1,4 +1,4 @@
-{% load i18n vorin %}
+{% load i18n static vorin %}
 
 <div class="vorin-topbar">
     <div class="vorin-topbar__inner">
@@ -46,6 +46,30 @@
                         </div>
 
                         <div class="vorin-profile-menu__links">
+                            {% if panel_settings.show_language_switch %}
+                                {% get_current_language as current_language %}
+                                {% get_available_languages as available_languages %}
+                                <form class="vorin-profile-menu__language" method="post" action="{% url 'vorin_admin:set_language' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    {% for language_code, language_name in available_languages %}
+                                        {% if language_code != current_language %}
+                                            {% get_language_info for language_code as language %}
+                                            <button
+                                                type="submit"
+                                                name="language"
+                                                value="{{ language_code }}"
+                                                aria-label="{{ language.name_local }}">
+                                                <span
+                                                    class="vorin-profile-menu__language-flag {% if language_code == 'el' %}vorin-profile-menu__language-flag--el{% else %}vorin-profile-menu__language-flag--en{% endif %}"
+                                                    aria-hidden="true"></span>
+                                                <span>{{ language.name_local }}</span>
+                                            </button>
+                                        {% endif %}
+                                    {% endfor %}
+                                </form>
+                            {% endif %}
+
                             <a href="{% url 'vorin_admin:settings_hub' %}">
                                 <span class="material-symbols-outlined">space_dashboard</span>
                                 <span>{% trans "Control settings" %}</span>

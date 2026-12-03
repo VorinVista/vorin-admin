@@ -5,6 +5,8 @@ from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
 from django.template.loader import get_template
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from django.utils.translation import gettext, override
+from django.utils.translation import gettext_lazy
 
 from vorin_admin.admin_utils import configure_slug_field
 from vorin_admin.apps import _configured_callback
@@ -39,6 +41,42 @@ class HumanFriendlyAddressFieldTests(SimpleTestCase):
 
 
 class AdminLayoutStyleTests(TestCase):
+    def test_panel_config_keeps_lazy_translations_unevaluated_during_settings_load(self):
+        from vorin_admin.config import _normalize_module_item
+
+        label = gettext_lazy("Contracts")
+        item = _normalize_module_item({"slug": "contracts", "label": label})
+
+        self.assertIs(item["label"], label)
+
+    def test_profile_menu_has_configurable_language_switcher(self):
+        template_path = Path(
+            get_template("vorin_admin/includes/header.html").origin.name
+        )
+        template = template_path.read_text(encoding="utf-8")
+        stylesheet = Path(finders.find("vorin_admin/css/vorin_panel.css")).read_text(
+            encoding="utf-8"
+        )
+
+        self.assertIn("panel_settings.show_language_switch", template)
+        self.assertIn("vorin_admin:set_language", template)
+        self.assertIn('name="language"', template)
+        self.assertIn('language_code != current_language', template)
+        self.assertIn("vorin-profile-menu__language-flag--el", template)
+        self.assertIn("vorin-profile-menu__language-flag--en", template)
+        self.assertIn(".vorin-profile-menu__language", stylesheet)
+        self.assertIn('background-image: url("../flag-el.svg")', stylesheet)
+        self.assertIn('background-image: url("../flag-en.svg")', stylesheet)
+        self.assertIn("grid-template-columns: minmax(0, 1fr) auto;", stylesheet)
+
+        with override("el"):
+            self.assertEqual(gettext("Language"), "Γλώσσα")
+            self.assertEqual(gettext("Control settings"), "Ρυθμίσεις διαχείρισης")
+            self.assertEqual(gettext("Workspace, team, permissions"), "Χώρος εργασίας, ομάδα και δικαιώματα")
+            self.assertEqual(gettext("Dashboard"), "Πίνακας ελέγχου")
+            self.assertEqual(gettext("Profile"), "Προφίλ")
+            self.assertEqual(gettext("by"), "από")
+
     def test_inline_actions_use_the_active_button_theme_without_gradients(self):
         stylesheet = Path(finders.find("vorin_admin/css/vorin_panel.css")).read_text(
             encoding="utf-8"

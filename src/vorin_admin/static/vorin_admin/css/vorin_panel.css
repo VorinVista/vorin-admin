@@ -950,6 +950,38 @@ body.vorin-admin-shell #content > h2 {
     border-top-color: rgba(217, 226, 236, 0.08);
 }
 
+.vorin-profile-menu__language {
+    padding: 0.25rem 0;
+}
+
+.vorin-profile-menu__links .vorin-profile-menu__language button {
+    align-items: center;
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.vorin-profile-menu__language-flag {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 0.15rem;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.16);
+    display: block;
+    flex: 0 0 1.5rem;
+    height: 1rem;
+    width: 1.5rem;
+}
+
+.vorin-profile-menu__language-flag--el {
+    background-image: url("../flag-el.svg");
+}
+
+.vorin-profile-menu__language-flag--en {
+    background-image: url("../flag-en.svg");
+}
+
 .vorin-theme-switch__menu button,
 .vorin-profile-menu__links a,
 .vorin-profile-menu__links button {
@@ -6099,12 +6131,12 @@ body.vorin-admin-shell #nav-filter::placeholder {
 
 @media (max-width: 780px) {
     .vorin-topbar__inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 
     .vorin-topbar__group--actions {
-        justify-content: flex-start;
-        justify-self: start;
+        justify-content: flex-end;
+        justify-self: end;
     }
 
     .vorin-admin-shell__content-start {

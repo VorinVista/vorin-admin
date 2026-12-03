@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" role="img" aria-label="United Kingdom">
+  <path fill="#23416b" d="M0 0h30v20H0z"/>
+  <path fill="#fff" d="M0 0h3l27 18v2h-3L0 2zm30 0h-3L0 18v2h3L30 2z"/>
+  <path fill="#bd3140" d="M0 0h1.5L30 19v1h-1.5L0 1zm30 0h-1.5L0 19v1h1.5L30 1z"/>
+  <path fill="#fff" d="M12 0h6v20h-6zM0 7h30v6H0z"/>
+  <path fill="#bd3140" d="M13.5 0h3v20h-3zM0 8.5h30v3H0z"/>
+</svg>

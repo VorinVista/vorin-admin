@@ -134,7 +134,9 @@ def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any
 
 def _normalize_module_item(entry: dict[str, Any], *, slug: str | None = None) -> dict[str, Any]:
     raw_slug = slug or entry.get("slug") or entry.get("key") or "module"
-    label = entry.get("label") or raw_slug.replace("_", " ").replace("-", " ").title()
+    label = entry.get("label")
+    if label is None:
+        label = raw_slug.replace("_", " ").replace("-", " ").title()
 
     normalized = deepcopy(entry)
     normalized.update({
@@ -152,7 +154,10 @@ def _normalize_module_item(entry: dict[str, Any], *, slug: str | None = None) ->
         if not isinstance(child, dict):
             continue
         normalized_child = deepcopy(child)
-        normalized_child["title"] = child.get("title") or child.get("label") or "Link"
+        child_title = child.get("title")
+        if child_title is None:
+            child_title = child.get("label")
+        normalized_child["title"] = child_title if child_title is not None else "Link"
         normalized_child["link"] = child.get("link")
         normalized_child["permission"] = child.get("permission")
         normalized_children.append(normalized_child)
