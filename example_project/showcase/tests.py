@@ -155,7 +155,10 @@ class AdminLayoutStyleTests(TestCase):
         self.assertIn("#content-main form .submit-row", script)
         self.assertIn("vorin-sticky-actionbar--duplicate", script)
         self.assertIn("position: fixed;", stylesheet)
-        self.assertIn("bottom: max(0.8rem, env(safe-area-inset-bottom));", stylesheet)
+        self.assertIn(
+            "bottom: calc(var(--vorin-footer-height, 0px) + max(0.8rem, env(safe-area-inset-bottom)));",
+            stylesheet,
+        )
         self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr));", stylesheet)
 
     def test_rich_editor_scrollbars_are_skinned_inside_the_iframe(self):
